@@ -30,6 +30,17 @@ Ouvrez un terminal dans le dossier du projet et compilez avec MinGW-w64 :
 g++ -std=c++17 -municode autoclicker.cpp -o autoclicker.exe -lcomctl32 -luser32 -lgdi32
 ```
 
+### Compiler la version Python
+
+Installez les dépendances Python puis lancez le script de compilation :
+
+```powershell
+python -m pip install -r requirements.txt
+.\build_python.bat
+```
+
+La compilation nécessite MinGW-w64 (MSYS2) accessible depuis `PATH`. Nuitka génère une version autonome sans fenêtre console dans `dist\AutoClickerPython.exe` et peut télécharger les outils d'analyse manquants lors du premier build.
+
 ## Utilisation
 
 ### Démarrage

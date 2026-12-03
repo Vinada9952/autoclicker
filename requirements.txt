@@ -1,0 +1,4 @@
+Nuitka[onefile]
+PyDirectInput
+keyboard
+pynput
