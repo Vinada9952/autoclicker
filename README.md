@@ -1,11 +1,11 @@
 # Auto Clicker
 
-Un utilitaire Python complet pour automatiser des clics de souris et des macros complexes depuis une interface graphique moderne.
+Un autoclicker Windows avec interface native C++ pour automatiser des clics de souris et exécuter des macros.
 
 ## Fonctionnalités
 
 - **4 modes de fonctionnement** : Auto Clicker classique, Salve au clic, Maintien enfoncé, Macros personnalisées
-- **Interface graphique moderne** avec thème sombre
+- **Interface graphique Windows native**
 - **Raccourci clavier personnalisable** pour activer/désactiver (Caps Lock par défaut)
 - **Raccourci pour changer de mode** (Alt+Caps Lock par défaut)
 - **Système de macros avancé** :
@@ -19,33 +19,26 @@ Un utilitaire Python complet pour automatiser des clics de souris et des macros 
 
 ## Prérequis
 
-- Python 3.8+
-- Modules Python :
-  - `pyautogui` - simulation des clics et mouvements de souris
-  - `keyboard` - gestion des raccourcis clavier
-  - `pynput` - écoute des clics souris
-- `tkinter` est généralement fourni avec Python sur Windows
+- Windows
+- Un compilateur C++17, par exemple MinGW-w64 (MSYS2)
 
 ## Installation
 
-1. Ouvrez un terminal dans le dossier du projet
-2. Installez les dépendances :
+Ouvrez un terminal dans le dossier du projet et compilez avec MinGW-w64 :
 
 ```powershell
-pip install pyautogui keyboard pynput
+g++ -std=c++17 -municode autoclicker.cpp -o autoclicker.exe -lcomctl32 -luser32 -lgdi32
 ```
-
-#### OU
-
-Éxécuter le fichier `.exe`
 
 ## Utilisation
 
 ### Démarrage
 
 ```powershell
-python autoclicker.py
+.\autoclicker.exe
 ```
+
+Le fichier `autoclicker.py` est conservé comme version Python d'origine.
 
 ### Modes disponibles
 
@@ -68,7 +61,7 @@ Spam continu de clics tant que vous maintenez un bouton souris enfoncé.
 #### 4. Macros personnalisées
 Exécute des séquences d'actions complexes (clavier, souris, délais, boucles).
 - **Configuration** : éditer la liste des blocs de la macro
-- **Activation** : appuyer sur le raccourci clavier ou cliquer souris pour démarrer/arrêter la macro
+- **Activation** : utiliser le bouton ou le raccourci clavier pour démarrer/arrêter la macro
 
 ### Gestion des macros
 
@@ -81,10 +74,8 @@ Exécute des séquences d'actions complexes (clavier, souris, délais, boucles).
 
 #### Types de blocs disponibles
 - **Appuyer sur touche du clavier** : appuyer sur une touche (ex: `i`, `esc`, `ctrl+c`)
-  - Utiliser "Capturer" pour enregistrer une touche à partir de votre clavier
 - **Appuyer sur touche de la souris** : clic gauche ou droit
-- **Déplacer la souris** : déplacer le curseur à des coordonnées X, Y
-  - Utiliser "Capturer position" pour pointer à la souris (délai de 3 secondes)
+- **Déplacer la souris** : entrer des coordonnées au format `X,Y`
 - **Attendre** : pause en millisecondes
 - **Boucle Pour** : répéter des blocs N fois
 - **Boucle Tant que** : répéter les blocs jusqu'à arrêt ou tant qu'une touche est maintenue
@@ -96,7 +87,7 @@ Exécute des séquences d'actions complexes (clavier, souris, délais, boucles).
 
 #### Boucles imbriquées
 1. Sélectionner une boucle (For ou While)
-2. Cliquer "+ Dans la boucle" pour ajouter des blocs à l'intérieur
+2. Cliquer "+ Dans boucle" pour ajouter des blocs à l'intérieur
 3. Les blocs imbriqués s'affichent sous la boucle (indentés)
 
 #### Arrêter une macro
@@ -114,7 +105,7 @@ Exécute des séquences d'actions complexes (clavier, souris, délais, boucles).
 - Cette application contrôle automatiquement votre souris et votre clavier.
 - **Testez vos macros d'abord** avec le bouton "Tester" avant utilisation intensive.
 - Vérifiez que les clics/actions sont bien ciblés avant de lancer.
-- La failsafe de pyautogui est désactivée ; utilisez Alt+F4 dans la fenêtre de l'application pour arrêter rapidement si nécessaire.
+- Fermez la fenêtre ou appuyez sur Alt+F4 pour quitter rapidement.
 
 ## Persistance des macros
 

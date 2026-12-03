@@ -224,7 +224,7 @@ def _execute_block(block, respect_toggle):
             pydirectinput.keyUp( val )
             time.sleep( 0.001 )
             pydirectinput.keyDown( val )
-            pydirectinput.keyDown( val )
+            pydirectinput.keyUp( val )
         elif cmd == "mouse":
             pyautogui.click(button="left" if val == "left" else "right")
         elif cmd == "mousemove":
